@@ -1,0 +1,26 @@
+# Data manipulation and analysis
+pandas>=1.3.0
+numpy>=1.21.0
+
+# Visualization libraries
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.0.0
+cufflinks>=0.17.0
+
+# Machine learning
+scikit-learn>=1.0.0
+imbalanced-learn>=0.10.0
+
+# Jupyter notebook support
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Additional dependencies for plotly offline mode
+nbformat>=5.0.0
+
+# Statistical analysis
+scipy>=1.7.0
+
+# Additional utilities
+joblib>=1.2.0

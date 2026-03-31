@@ -1,0 +1,101 @@
+✅ HOÀN THÀNH: SỬA TẤT CẢ NOTEBOOKS THEO TRAIN-ONLY FITTING
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 THAY ĐỔI ĐÃ THỰC HIỆN:
+
+1️⃣ FOLDER: processed/ (pre_processing.ipynb)
+   ✅ Sửa để LEARN từ TRAIN, APPLY cho TEST
+   ✅ Lưu tất cả preprocessing rules
+   ✅ OUTPUT: preprocessed train & test data + rules.pkl
+
+2️⃣ FOLDER: feature_engineering/
+
+   📁 01_data_cleaning.ipynb
+   ✅ Tách hàm clean_application_train() - HỌC từ train
+   ✅ Tách hàm apply_application_clean() - ÁP DỤNG cho test
+   ✅ Lưu cleaning_rules.pkl
+   
+   📁 02_feature_aggregation.ipynb
+   ✅ Không cần sửa (aggregation đã đúng)
+   ✅ Áp dụng aggregate functions riêng biệt cho train & test
+   
+   📁 03_merge_tables.ipynb
+   ✅ Không cần sửa (merge đã riêng biệt)
+   ✅ LEFT JOIN consistency giữa train & test
+   
+   📁 04_feature_selection.ipynb ⭐ QUAN TRỌNG
+   ✅ Train LightGBM CHỈ trên train
+   ✅ Chọn TOP 200 features dựa trên train importance
+   ✅ ÁP DỤNG 200 features này cho test
+   ✅ LƯU selected_features.pkl
+   ✅ Fill missing test dùng train statistics
+   
+   📁 05_SMOTE.ipynb
+   ✅ Không cần sửa (SMOTE chỉ train)
+   ✅ Xác nhận test không được SMOTE
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 KẾT QUẢ CUỐI CÙNG:
+
+📂 final_data/ (sẵn sàng cho model training)
+   ├── train_selected_smote.csv    (565,372 × 200 - balanced)
+   ├── test_selected.csv           (48,744 × 200)
+   └── selected_features.pkl       (danh sách 200 features)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ ĐẶC ĐIỂM CHÍNH (TRAIN-ONLY FITTING):
+
+✓ NO DATA LEAKAGE:
+  - Cleaning rules học từ TRAIN → áp dụng cho TEST
+  - Features chọn từ TRAIN → áp dụng cho TEST
+  - Statistics (mean/median) từ TRAIN → dùng cho TEST
+  - SMOTE CHỈ cho TRAIN
+  - Test KHÔNG được dùng để học bất kỳ quy tắc nào
+
+✓ REPRODUCIBLE:
+  - Có thể reload selected_features.pkl
+  - Có thể áp dụng pipeline cho data mới
+  - Tất cả rules được lưu lại
+
+✓ PROPER ML PRACTICE:
+  - FIT trên TRAIN → TRANSFORM cho BOTH
+  - Không sử dụng thông tin từ TEST khi fitting
+  - Tuân theo best practice của ML
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 BƯỚC TIẾP THEO:
+
+1. Chạy lại các notebooks (nếu cần cập nhật data)
+   → jupyter notebook feature_engineering/01_data_cleaning.ipynb
+   → ... (chạy tất cả 5 notebooks theo thứ tự)
+
+2. Kiểm tra final_data/ có:
+   ✓ train_selected_smote.csv
+   ✓ test_selected.csv
+   ✓ selected_features.pkl
+
+3. Model training (đã sẵn 11 models)
+   → jupyter notebook model_training/01_LR.ipynb
+   → ... (chạy các model cần train)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📖 TÀI LIỆU:
+
+- README.md                              (Tổng quan project)
+- feature_engineering/COMPLETION_REPORT.md  (Chi tiết thay đổi)
+- feature_engineering/README_TRAIN_ONLY_FITTING.md (Quy tắc pipeline)
+- feature_engineering/CHANGES_SUMMARY.md (Summary)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ STATUS: READY FOR MODEL TRAINING
+
+Tất cả data đã được xử lý theo TRAIN-ONLY FITTING
+Không có data leakage
+Reproducible pipeline
+Ready for production

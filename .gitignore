@@ -49,3 +49,10 @@ Thumbs.db
 !sample_submission.csv
 !feature_importance.csv
 !test_ids.csv 
+
+# Security
+.env
+
+# Large Datasets
+home-credit-default-risk.zip
+home-credit-default-risk/
